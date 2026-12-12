@@ -47,6 +47,19 @@ Android Debug Bridge (ADB), Android, USB, application package deployment and IT 
 
 Multi-device coordination, repeatable configuration, APK deployment and reducing manual setup. Android Open Accessory bootstrap research is separate from the confirmed functional scope.
 
+### Implementation details
+
+ADB Deploy organizes Android staging around reusable packages and authorized ADB operations.
+
+- **Staging packages:** recurring customer or deployment requirements can be expressed as repeatable preparation workflows; no customer-specific profiles are published here.
+- **Execution layer:** application installation and configuration commands are applied to connected, authorized Android devices.
+- **OEM configuration:** earlier development included action catalogs for Zebra, Honeywell and Datalogic, complementing the generic ADB workflow. Exact supported actions depend on device and firmware.
+- **Multi-device coordination:** device enumeration, USB connectivity and concurrent deployment operations are core engineering concerns.
+
+### Research and validation
+
+Earlier development investigated USB transport libraries (libusb, UsbDk and WinUSB), USB device identity correlation and AOAv2/HID-assisted setup. These research areas are separate from the confirmed ADB-based staging functionality and are not presented as production-ready bootstrap capabilities. Exact current driver requirements, package formats, supported OEM actions and batch throughput require source review and representative device testing.
+
 ## Operational Value
 
 Enterprise Android staging often involves deploying the same APKs and running the same configuration commands on multiple terminals. Reusable staging packages make these operations easier to reproduce.
