@@ -15,6 +15,9 @@ ADB Deploy is a utility designed to industrialize Android device preparation thr
 - Application package deployment and repeatable configuration tasks.
 - Batch-oriented preparation of Android devices.
 - Designed to reduce manual intervention during authorized provisioning.
+- Reusable staging packages for recurring deployment operations.
+- Execution of ADB commands as part of repeatable provisioning workflows.
+- Management of multiple connected Android devices.
 
 ## Use Cases
 
@@ -26,9 +29,23 @@ ADB Deploy is a utility designed to industrialize Android device preparation thr
 
 A host-side deployment utility communicates with authorized Android devices using ADB. Deployment tasks are organized around repeatable preparation and configuration operations.
 
+The deployment host coordinates authorized devices through ADB, with reusable packages separating deployment instructions from individual devices.
+
+```mermaid
+flowchart LR
+    P[Reusable staging package] --> H[ADB Deploy host]
+    H --> A[Android device A]
+    H --> B[Android device B]
+    H --> C[Android device C]
+```
+
 ## Technology Stack
 
 Android Debug Bridge (ADB), Android, USB, application package deployment and IT automation.
+
+## Engineering Focus
+
+Multi-device coordination, repeatable configuration, APK deployment and reducing manual setup. Android Open Accessory bootstrap research is separate from the confirmed functional scope.
 
 ## Screenshots & Demonstrations
 
@@ -36,7 +53,9 @@ Visual demonstrations and screenshots will be added as the public documentation 
 
 ## Project Status
 
-This repository presents the project for professional portfolio and documentation purposes. It does not contain application source code, installers or downloadable builds. The description reflects the project's intended scope and is not a guarantee of production readiness or compatibility.
+**Functional application.**
+
+This repository is a public documentation showcase, not a software distribution. Source code, installers and downloadable builds are not included. Functional status does not imply universal hardware compatibility or independent certification.
 
 ## Roadmap
 
